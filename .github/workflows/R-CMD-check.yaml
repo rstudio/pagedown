@@ -39,8 +39,9 @@ jobs:
           - {os: ubuntu-latest,  pandoc: '2.16.2',   r: 'release'}
           - {os: ubuntu-latest,  pandoc: '2.14.2',   r: 'release'}
           - {os: ubuntu-latest,  pandoc: '2.11.4',   r: 'release'}
-          - {os: ubuntu-latest,  pandoc: '2.7.3',    r: 'release'}
-          - {os: ubuntu-latest,  pandoc: '2.5',      r: 'release'}
+          # rmarkdown >= 2.32 requires pandoc >= 2.8; pin the last release supporting older pandoc
+          - {os: ubuntu-latest,  pandoc: '2.7.3',    r: 'release', extra-packages: 'rmarkdown@2.31'}
+          - {os: ubuntu-latest,  pandoc: '2.5',      r: 'release', extra-packages: 'rmarkdown@2.31'}
           # testing other R versions
           - {os: ubuntu-latest,  pandoc: '2.11.4',   r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,  pandoc: '2.11.4',   r: 'oldrel-1'}
@@ -62,7 +63,7 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck ${{ matrix.config.extra-packages }}
           needs: check
 
       - name: Remove default installed Pandoc
