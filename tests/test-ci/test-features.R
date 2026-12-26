@@ -5,6 +5,14 @@ assert('Page breaks work', {
   (identical(pdftools::pdf_info(f)$pages, 5L))
 })
 
+assert('thesis_paged() renders multi-page TOC without truncating content', {
+  f = print_pdf('test-thesis-long-toc.Rmd')
+  (identical(readBin(f, 'raw', 5L), charToRaw('%PDF-')))
+  (pdftools::pdf_info(f)$pages > 3L)
+  (length(pdftools::pdf_toc(f)$children) == 30L)
+  (any(grepl('30 Chapter 30', pdftools::pdf_text(f), fixed = TRUE)))
+})
+
 assert('lot / lof are inserted correctly', {
   # This test is tied to skeleton.Rmd for html-paged template
   # Check when skeleton.Rmd is modified

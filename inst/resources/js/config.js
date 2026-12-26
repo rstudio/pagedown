@@ -59,7 +59,7 @@
   }
 
   const findPage = el => {
-    while (el.parentElement) {
+    while (el && el.parentElement) {
       el = el.parentElement;
       if (el.getAttribute('data-page-number')) {
         return parseInt(el.getAttribute('data-page-number'));
@@ -83,13 +83,21 @@
         continue;
       }
 
+      const anchor = li.querySelector('a');
+      if (!anchor) {
+        continue;
+      }
+
       // get the title and encode it in UTF16BE (pdfmark is encoded in UTF16BE with BOM)
-      const title = toUTF16BE(li.querySelector('a').textContent);
+      const title = toUTF16BE(anchor.textContent);
 
       // get the page number
-      const href = li.querySelector('a').getAttribute('href');
-      const el = document.getElementById(href.substring(1));
+      const href = anchor.getAttribute('href');
+      const el = href ? document.getElementById(href.substring(1)) : null;
       const page = findPage(el);
+      if (page === null) {
+        continue;
+      }
 
       // get the children
       children = tocEntriesInfos(li.querySelector('ul'));

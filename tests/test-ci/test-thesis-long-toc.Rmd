@@ -1,0 +1,13 @@
+---
+title: "Thesis with multi-page TOC"
+output:
+  pagedown::thesis_paged:
+    toc: true
+    self_contained: false
+---
+
+```{r, results='asis', echo=FALSE}
+for (i in 1:30) {
+  cat(sprintf("\n# Chapter %d\n\nText %d\n\n## Section %d.1\n\nSubtext %d\n", i, i, i, i))
+}
+```
